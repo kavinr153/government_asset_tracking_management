@@ -25,6 +25,19 @@ public class ComplaintService {
     public Complaint updateStatus(Long id, String status) {
         Complaint complaint = complaintRepository.findById(id).orElseThrow();
         complaint.setStatus(status);
+        if ("Resolved".equals(status)) {
+            complaint.setResolvedAt(LocalDateTime.now());
+        }
+        return complaintRepository.save(complaint);
+    }
+
+    public Complaint updateComplaint(Long id, String status, String adminRemarks) {
+        Complaint complaint = complaintRepository.findById(id).orElseThrow();
+        complaint.setStatus(status);
+        complaint.setAdminRemarks(adminRemarks);
+        if ("Resolved".equals(status)) {
+            complaint.setResolvedAt(LocalDateTime.now());
+        }
         return complaintRepository.save(complaint);
     }
 

@@ -13,9 +13,17 @@ public class Complaint {
     private Long id;
 
     private String complaintType;
+
+    @Column(length = 1000)
     private String description;
+
     private String status; // Pending, In Progress, Resolved
+
+    @Column(length = 1000)
+    private String adminRemarks;
+
     private LocalDateTime createdAt;
+    private LocalDateTime resolvedAt;
 
     @ManyToOne
     @JoinColumn(name = "asset_id")

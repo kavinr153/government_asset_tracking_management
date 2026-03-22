@@ -33,6 +33,11 @@ public class AssetController {
         return assetService.getAssetsByClient(clientId);
     }
 
+    @GetMapping("/dept/{deptName}")
+    public List<Asset> getByDepartment(@PathVariable String deptName) {
+        return assetService.getAssetsByDepartment(deptName);
+    }
+
     @PatchMapping("/{id}/status")
     public Asset updateStatus(@PathVariable Long id, @RequestParam String status) {
         return assetService.updateStatus(id, status);

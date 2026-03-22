@@ -1,19 +1,9 @@
-CREATE DATABASE IF NOT EXISTS asset_management_db;
-USE asset_management_db;
+-- Seed Users
+INSERT INTO users (username, password, role, full_name) SELECT 'admin', 'admin123', 'ADMIN', 'System Administrator' WHERE NOT EXISTS (SELECT 1 FROM users WHERE username = 'admin');
+INSERT INTO users (username, password, role, full_name) SELECT 'client1', 'client123', 'CLIENT', 'John Doe' WHERE NOT EXISTS (SELECT 1 FROM users WHERE username = 'client1');
+INSERT INTO users (username, password, role, full_name) SELECT 'client2', 'client123', 'CLIENT', 'Jane Smith' WHERE NOT EXISTS (SELECT 1 FROM users WHERE username = 'client2');
 
--- Initial Users
-INSERT INTO users (username, password, role, full_name) VALUES 
-('admin', 'admin123', 'ADMIN', 'System Administrator'),
-('client1', 'client123', 'CLIENT', 'John Doe'),
-('client2', 'client123', 'CLIENT', 'Jane Smith');
-
--- Initial Departments
-INSERT INTO departments (name) VALUES 
-('IT Department'),
-('Health Department'),
-('Education Department');
-
--- Initial Assets
-INSERT INTO assets (asset_id, asset_name, client_id, client_name, area, status, department_id) VALUES 
-('AST001', 'Laptop - Dell Latitude', 'client1', 'John Doe', 'Floor 2, Room 204', 'Good', 1),
-('AST002', 'Medical Scanner', 'client2', 'Jane Smith', 'Block A, Lab 1', 'Under Maintenance', 2);
+-- Seed Departments
+INSERT INTO departments (name) SELECT 'IT Department' WHERE NOT EXISTS (SELECT 1 FROM departments WHERE name = 'IT Department');
+INSERT INTO departments (name) SELECT 'Health Department' WHERE NOT EXISTS (SELECT 1 FROM departments WHERE name = 'Health Department');
+INSERT INTO departments (name) SELECT 'Education Department' WHERE NOT EXISTS (SELECT 1 FROM departments WHERE name = 'Education Department');

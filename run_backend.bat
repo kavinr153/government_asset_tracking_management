@@ -1,11 +1,12 @@
 @echo off
 echo Starting Government Asset Tracking Backend...
+set MAVEN_HOME=%~dp0maven\apache-maven-3.9.6
+set PATH=%MAVEN_HOME%\bin;%PATH%
 cd backend
-mvn spring-boot:run
-if %ERRORLEVEL% NEQ 0 (
-    echo.
-    echo [ERROR] Maven not found or failed to start. 
-    echo Please ensure Maven is installed and 'mvn' is in your PATH.
-    pause
-)
+call mvn spring-boot:run
+echo.
+echo ============================================
+echo Process exited with code: %ERRORLEVEL%
+echo ============================================
+echo.
 pause

@@ -1,9 +1,7 @@
 package com.gov.asset.service;
 
 import com.gov.asset.model.Asset;
-import com.gov.asset.model.Department;
 import com.gov.asset.repository.AssetRepository;
-import com.gov.asset.repository.DepartmentRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import java.util.List;
@@ -14,14 +12,16 @@ public class AssetService {
     private AssetRepository assetRepository;
 
     @Autowired
-    private DepartmentRepository departmentRepository;
+    private AssetLogService assetLogService;
 
     public List<Asset> getAllAssets() {
         return assetRepository.findAll();
     }
 
     public Asset registerAsset(Asset asset) {
-        return assetRepository.save(asset);
+        Asset saved = assetRepository.save(asset);
+        assetLogService.logAction("REGISTERED", saved, null, saved.getStatus(), "ADMIN");
+        return saved;
     }
 
     public void deleteAsset(Long id) {
@@ -32,9 +32,16 @@ public class AssetService {
         return assetRepository.findByClientId(clientId);
     }
 
+    public List<Asset> getAssetsByDepartment(String deptName) {
+        return assetRepository.findByDepartmentName(deptName);
+    }
+
     public Asset updateStatus(Long id, String status) {
         Asset asset = assetRepository.findById(id).orElseThrow();
+        String oldStatus = asset.getStatus();
         asset.setStatus(status);
-        return assetRepository.save(asset);
+        Asset saved = assetRepository.save(asset);
+        assetLogService.logAction("STATUS_CHANGED", saved, oldStatus, status, "ADMIN");
+        return saved;
     }
 }

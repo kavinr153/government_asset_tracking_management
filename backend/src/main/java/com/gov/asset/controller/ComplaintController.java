@@ -5,6 +5,7 @@ import com.gov.asset.service.ComplaintService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 import java.util.List;
+import java.util.Map;
 
 @RestController
 @RequestMapping("/api/complaints")
@@ -26,6 +27,13 @@ public class ComplaintController {
     @PatchMapping("/{id}/status")
     public Complaint updateStatus(@PathVariable Long id, @RequestParam String status) {
         return complaintService.updateStatus(id, status);
+    }
+
+    @PutMapping("/{id}")
+    public Complaint updateComplaint(@PathVariable Long id, @RequestBody Map<String, String> body) {
+        String status = body.get("status");
+        String adminRemarks = body.get("adminRemarks");
+        return complaintService.updateComplaint(id, status, adminRemarks);
     }
 
     @GetMapping("/client/{clientId}")
